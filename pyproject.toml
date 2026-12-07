@@ -1,0 +1,12 @@
+[project]
+name = "people-analytics-portfolio"
+version = "0.1.0"
+description = "Proyecto de portfolio de People Analytics y HR Tech con datos sintéticos, ETL SQLAlchemy, Supervivencia y ML explicable (SHAP)."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+

@@ -1,0 +1,30 @@
+# Entornos virtuales y Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datos generados y bases locales
+data/raw/*.csv
+data/raw/*.parquet
+data/processed/*.csv
+data/processed/*.parquet
+data/database/*.db
+data/database/*.sqlite*
+!data/**/.gitkeep
+
+# Logs y variables de entorno
+logs/
+*.log
+.env
+
+# Notebooks y artefactos temporales
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
