@@ -4,6 +4,11 @@ Proyecto integral (**end-to-end**) de **People Analytics y Data Engineering** di
 
 > **Privacidad y datos:** el 100% de la nómina es **sintética y anonimizada**, generada de forma reproducible mediante `Faker` y reglas estadísticas (`seed=42`). No contiene información de personas ni organizaciones reales.
 
+> **Visualizacion:** Los datos compartidos tambien pueden ser visto en Google Sheets y presentados en Data Studio 
+Archivo de Sheets: https://docs.google.com/spreadsheets/d/1qiJMY56NY2-XUcTP59e0is5o0RMso55w-AwfubxDB5g/edit?usp=sharing
+> Archivo de Data S: https://datastudio.google.com/reporting/8162baad-c4fc-4447-b362-8183aeee8e14
+
+
 ---
 
 ## 🎯 Problema de Negocio que Resuelve
