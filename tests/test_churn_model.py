@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 from datetime import date
+import sys
 
 import pandas as pd
+import pytest
 
 from src.analytics.churn_model import (
+    _get_shap_module,
     save_predictions_to_db,
     score_active_employees,
     train_churn_model,
@@ -72,4 +75,11 @@ def test_full_pipeline_orchestrator(tmp_path) -> None:
     assert summary.kpis.total_historico == 150
     assert summary.predictions_saved == summary.kpis.headcount_activo
     assert summary.model_artifacts.metrics.roc_auc > 0.55
+
+
+def test_missing_shap_raises_actionable_error(monkeypatch) -> None:
+    """Verifica que la ausencia de shap produzca un error claro apuntando a .venv."""
+    monkeypatch.setitem(sys.modules, "shap", None)
+    with pytest.raises(ModuleNotFoundError, match=r"\.venv"):
+        _get_shap_module()
 

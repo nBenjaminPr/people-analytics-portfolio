@@ -22,7 +22,6 @@ from src.analytics.kpis import (
     compute_monthly_headcount_and_attrition,
 )
 from src.analytics.survival import compute_retention_milestones
-from src.pipeline import run_full_pipeline
 
 st.set_page_config(
     page_title="People Analytics & HR Tech | Portfolio",
@@ -48,6 +47,8 @@ def main() -> None:
         st.divider()
         if st.button("🔄 Recalcular Pipeline Completo"):
             with st.spinner("Ejecutando ETL, Supervivencia y Scoring ML + SHAP..."):
+                from src.pipeline import run_full_pipeline
+
                 run_full_pipeline(regenerate_raw=False)
                 st.cache_data.clear()
                 st.cache_resource.clear()

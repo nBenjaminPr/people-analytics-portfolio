@@ -2,19 +2,18 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import pandas as pd
 import streamlit as st
 
-from src.analytics.churn_model import (
-    ChurnModelArtifacts,
-    score_active_employees,
-    train_churn_model,
-)
 from src.analytics.kpis import normalize_analytics_df
 from src.config import get_settings
 from src.database.models import create_db_engine
 from src.database.queries import fetch_employees_df, fetch_latest_predictions_df
-from src.pipeline import run_full_pipeline
+
+if TYPE_CHECKING:
+    from src.analytics.churn_model import ChurnModelArtifacts
 
 
 @st.cache_data(show_spinner="Cargando nómina desde base de datos...")
@@ -28,6 +27,8 @@ def load_employees_data() -> pd.DataFrame:
         df = pd.DataFrame()
 
     if df.empty:
+        from src.pipeline import run_full_pipeline
+
         run_full_pipeline(regenerate_raw=not settings.raw_data_path.exists())
         df = fetch_employees_df(engine=engine)
 
@@ -45,6 +46,8 @@ def load_predictions_data() -> pd.DataFrame:
         df = pd.DataFrame()
 
     if df.empty:
+        from src.pipeline import run_full_pipeline
+
         run_full_pipeline(regenerate_raw=not settings.raw_data_path.exists())
         df = fetch_latest_predictions_df(engine=engine)
 
@@ -54,6 +57,8 @@ def load_predictions_data() -> pd.DataFrame:
 @st.cache_resource(show_spinner="Calculando explicabilidad SHAP del modelo...")
 def load_model_and_shap() -> tuple[ChurnModelArtifacts, pd.DataFrame, pd.DataFrame]:
     """Entrena el modelo reproducible y retorna artefactos + matriz SHAP completa."""
+    from src.analytics.churn_model import score_active_employees, train_churn_model
+
     df = load_employees_data()
     settings = get_settings()
     artifacts = train_churn_model(df, seed=settings.random_seed)

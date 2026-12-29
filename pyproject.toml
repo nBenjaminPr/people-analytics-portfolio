@@ -4,6 +4,23 @@ version = "0.1.0"
 description = "Proyecto de portfolio de People Analytics y HR Tech con datos sintéticos, ETL SQLAlchemy, Supervivencia y ML explicable (SHAP)."
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "Faker>=24.0.0",
+    "SQLAlchemy>=2.0.0",
+    "plotly>=5.20.0",
+    "streamlit>=1.35.0",
+    "scikit-learn>=1.5.0",
+    "lifelines>=0.29.0",
+    "shap>=0.46.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

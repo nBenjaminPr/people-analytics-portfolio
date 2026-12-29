@@ -86,8 +86,9 @@ people-analytics-portfolio/
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
+*(Si PowerShell bloquea `Activate.ps1` o preferís ejecutar sin activar el entorno, usá siempre los binarios de `.venv`: `.\.venv\Scripts\python.exe -m ...` para evitar que Windows tome el Python global del sistema).*
 
 **Linux / macOS:**
 ```bash
@@ -99,20 +100,20 @@ pip install -r requirements.txt
 ### 2. Ejecutar el pipeline completo (Generación / ETL / SQLite / ML + SHAP)
 
 ```powershell
-python -m src.pipeline
+.\.venv\Scripts\python.exe -m src.pipeline
 ```
-*(Usá `python -m src.pipeline --regenerate` si querés regenerar el CSV crudo desde cero).*
+*(Usá `--regenerate` si querés regenerar el CSV crudo desde cero).*
 
 ### 3. Correr la suite completa de tests
 
 ```powershell
-pytest
+.\.venv\Scripts\python.exe -m pytest
 ```
 
 ### 4. Abrir el dashboard interactivo en Streamlit
 
 ```powershell
-streamlit run app/main.py
+.\.venv\Scripts\python.exe -m streamlit run app/main.py
 ```
 
 ---

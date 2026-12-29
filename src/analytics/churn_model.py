@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from typing import Any
 
 import numpy as np
 import pandas as pd
-import shap
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
@@ -83,6 +83,19 @@ class ChurnModelArtifacts:
     metrics: ModelMetrics
     global_importance: pd.DataFrame
     model_version: str = MODEL_VERSION
+
+
+def _get_shap_module() -> Any:
+    """Importa SHAP bajo demanda para explicabilidad sin acoplar la carga del módulo."""
+    try:
+        import shap
+    except ImportError as exc:
+        raise ModuleNotFoundError(
+            "No se encontró el módulo 'shap', necesario para calcular explicabilidad del modelo. "
+            "Ejecutá la aplicación dentro del entorno virtual (.venv) o instalá las dependencias "
+            "con 'pip install -r requirements.txt'."
+        ) from exc
+    return shap
 
 
 def _clean_feature_name(raw_name: str) -> str:
@@ -202,6 +215,7 @@ def train_churn_model(
     raw_names = list(preprocessor.get_feature_names_out())
     friendly_names = [_clean_feature_name(n) for n in raw_names]
 
+    shap = _get_shap_module()
     explainer = shap.TreeExplainer(clf)
     shap_values = _extract_positive_class_shap(explainer.shap_values(X_test_transformed))
     mean_abs_shap = np.abs(shap_values).mean(axis=0)
@@ -254,6 +268,7 @@ def score_active_employees(
     clf: RandomForestClassifier = artifacts.pipeline.named_steps["classifier"]
 
     X_transformed = preprocessor.transform(X_active)
+    shap = _get_shap_module()
     explainer = shap.TreeExplainer(clf)
     shap_matrix = _extract_positive_class_shap(explainer.shap_values(X_transformed))
 
